@@ -23,6 +23,8 @@ const THEMES = {
 const C = THEMES[MODE];
 const COVER = { bg: "000000", text: "FFFFFF", sub: "D2D6CC", meta: "9BA294", rule: "333333", accent: "76B900" };
 const COURSE = "K-디지털 트레이닝 AI 캠퍼스 · AI코어 엔지니어 AX과정 미니 프로젝트";
+const DEMO = "https://story-drawer-authors.onrender.com/";
+const DEMO_LABEL = "story-drawer-authors.onrender.com";
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5
@@ -314,7 +316,11 @@ slides.push(() => {
 slides.push(() => {
   const s = content("04 구현 · 검증", "04  구현 · 검증  ·  주요 기능 및 구현 결과", "원고를 노선도로 그려, 설정을 한눈에 본다");
   const x0 = 0.5, y0 = 1.75, w = 12.33, k = w / 2768;
-  s.addImage({ path: IMG(`ui-top-${MODE}.png`), x: x0, y: y0, w, h: 800 * k, objectName: "이야기 노선도 화면", altText: "이야기 노선도 화면: 「운수 좋은 날」 앞 절반에서 ‘김 첨지의 아내’ 노선을 고른 모습" });
+  s.addImage({ path: IMG(`ui-top-${MODE}.png`), x: x0, y: y0, w, h: 800 * k, objectName: "이야기 노선도 화면", hyperlink: { url: DEMO, tooltip: "작가 작업실 열기" }, altText: "이야기 노선도 화면: 「운수 좋은 날」 앞 절반에서 ‘김 첨지의 아내’ 노선을 고른 모습" });
+  T(s, [
+    { text: "시연 열기  ", options: { color: C.muted } },
+    { text: DEMO_LABEL, options: { color: C.accentText, hyperlink: { url: DEMO, tooltip: "작가 작업실 열기" } } },
+  ], { x: 7.33, y: 1.32, w: 5.5, h: 0.3, fontSize: 12, align: "right", valign: "middle" });
   const my = y0 + 518 * k;
   [[1, 1096], [2, 578], [3, 1468 + 58], [4, 1244]].forEach(([n, cx]) => num(s, n, x0 + cx * k - 0.15, my - 0.15));
   const items = [["노선", "인물·사물이 등장하는 구간"], ["역", "상태가 바뀐 곳"], ["환승역", "여러 노선이 함께한 사건"], ["점선 역", "회상 · 예상 장면"]];
@@ -442,6 +448,10 @@ slides.push(() => {
   T(s, "감사합니다", { x: 0.75, y: 3.0, w: 11.5, h: 1.0, fontSize: 40, bold: true, color: COVER.text, valign: "middle" });
   T(s, COURSE, { x: 0.75, y: 4.05, w: 11.5, h: 0.35, fontSize: 14, bold: true, color: COVER.accent });
   T(s, "질의응답", { x: 0.75, y: 4.6, w: 11.5, h: 0.4, fontSize: 14, color: COVER.sub });
+  T(s, [
+    { text: "시연  ", options: { color: COVER.meta } },
+    { text: DEMO_LABEL, options: { color: COVER.accent, hyperlink: { url: DEMO, tooltip: "작가 작업실 열기" } } },
+  ], { x: 0.75, y: 6.2, w: 11.5, h: 0.4, fontSize: 14, valign: "middle" });
   s.addNotes("감사합니다. 질문 받겠습니다.");
 });
 

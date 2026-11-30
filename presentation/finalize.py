@@ -1,7 +1,7 @@
 """pptxgenjs 결과를 한국어 발표용으로 다듬는다.
 
 - 동아시아 글꼴 문자 집합을 중국어(-122)에서 한글(-127)로 바꾼다.
-- 테마의 동아시아 글꼴과 한글 글꼴을 Noto Sans KR로 맞춘다.
+- 테마의 동아시아 글꼴과 한글 글꼴을 Noto Sans KR로 맞추고, 링크 색을 초록으로 바꾼다.
 - --embed REG BOLD: 글꼴 파일(.fntdata, EOT)을 넣고 presentation.xml에 등록한다.
   글꼴 데이터는 Google Slides가 PowerPoint로 내보낼 때 쓰는 Noto Sans KR EOT를 그대로 쓴다.
 - --embed-from PPTX: 같은 글꼴 데이터를 이미 담은 발표자료에서 가져온다.
@@ -32,6 +32,9 @@ for n in names:
         t = data.decode("utf-8")
         t = t.replace('<a:ea typeface=""/>', f'<a:ea typeface="{FONT}"/>')
         t = t.replace('<a:font script="Hang" typeface="맑은 고딕"/>', f'<a:font script="Hang" typeface="{FONT}"/>')
+        # 어두운 배경에서도 보이도록 링크 색을 초록으로
+        t = re.sub(r"<a:hlink>.*?</a:hlink>", '<a:hlink><a:srgbClr val="76B900"/></a:hlink>', t)
+        t = re.sub(r"<a:folHlink>.*?</a:folHlink>", '<a:folHlink><a:srgbClr val="76B900"/></a:folHlink>', t)
         data = t.encode("utf-8")
     out[n] = data
 
