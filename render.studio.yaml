@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: story-drawer-authors
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements-studio.txt && python scripts/prepare_tokenizer.py
+    startCommand: uvicorn sd.studio:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.12.14'
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SD_SAMPLE_SEED_TOKEN
+        sync: false

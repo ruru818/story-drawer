@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+dist/
+
+.token-cache/
+.studio-build/
+supabase/.temp/
+node_modules/
+
+# 검색 실험 데이터: 협력 작가의 미발표 원고에서 나온 문항·결과·캐시는 저장소에 넣지 않는다.
+experiments/questions/
+experiments/results/
+experiments/cache/
+*.sqlite
+*.gz

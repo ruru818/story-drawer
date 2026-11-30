@@ -1,0 +1,14 @@
+project_id = "story-drawer"
+
+[auth]
+site_url = "https://story-drawer-authors.onrender.com"
+additional_redirect_urls = ["https://story-drawer-authors.onrender.com/"]
+
+[auth.email]
+enable_signup = false
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+redirect_uri = "https://axhkionxmtfuzhlfmjiv.supabase.co/auth/v1/callback"

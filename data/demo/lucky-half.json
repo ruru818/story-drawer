@@ -1,0 +1,12 @@
+{
+  "title": "운수 좋은 날",
+  "author": "현진건",
+  "year": 1924,
+  "source": "https://ko.wikisource.org/w/index.php?oldid=457472",
+  "edition": "https://github.com/chobocho/treasure_house/blob/2db1e20298c8e47c5322c5a1536deb6a25d3fd4e/transformer/corpus/ko/현진건_운수_좋은_날.txt",
+  "full_sha256": "a6fcaf6a6129fdf799631eed0bc410637f1a69da2513a99e93d3da1ddefaf7ec",
+  "sha256": "11f11827e26d63348f65a4e3c8e5cbe9032cf1a2788d831ce322867da38b2efa",
+  "full_chars": 10170,
+  "chars": 5085,
+  "method": "전사본의 공백·줄바꿈을 포함한 유니코드 문자 수 기준 앞 50%"
+}
