@@ -36,7 +36,7 @@
 | `data/demo/` | 「운수 좋은 날」 전사본 앞 절반과 검증된 예시 분석 |
 | `scripts/` | 토크나이저 준비, 배포 점검, 공개 예시 생성, 예시 원고 가져오기와 분석 |
 | `tests/` | Python·Node 테스트와 PGlite 기반 계정 격리 테스트 |
-| `presentation/` | 발표자료 초안(pptx)과 생성기 |
+| `presentation/` | 발표자료(pptx)와 생성기 |
 | `experiments/` | 검색 방식을 정한 실험 코드(분할, 하이브리드 검색, 후보 수, 답변 모델, 사실 색인). 비공개 원고·문항·결과는 포함하지 않습니다. [실험과 결정](experiments/README.md) |
 
 ## 테스트

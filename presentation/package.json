@@ -2,13 +2,9 @@
   "private": true,
   "description": "스토리드로어 발표자료 생성기",
   "scripts": {
-    "build": "node build.js 스토리드로어_발표자료.pptx"
+    "build": "node build.js dark build.pptx && python3 finalize.py build.pptx 스토리드로어_발표자료.pptx --embed-from 스토리드로어_발표자료.pptx"
   },
   "dependencies": {
-    "pptxgenjs": "3.12.0",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-icons": "5.4.0",
-    "sharp": "0.33.5"
+    "pptxgenjs": "3.12.0"
   }
 }
